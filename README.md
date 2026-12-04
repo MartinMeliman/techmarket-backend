@@ -119,6 +119,9 @@ misma base de datos.
 | `DELETE` | `/api/productos/{id}` | Solo ADMIN |
 | `POST` | `/api/contactos` | Público |
 | `GET` | `/api/contactos` | Solo ADMIN |
+| `GET` | `/api/contactos/{id}` | Solo ADMIN |
+| `PUT` | `/api/contactos/{id}/atender` | Solo ADMIN |
+| `DELETE` | `/api/contactos/{id}` | Solo ADMIN |
 
 El detalle completo de cada operación, con sus parámetros, cuerpos de
 petición, respuestas y códigos de estado, está en el documento
