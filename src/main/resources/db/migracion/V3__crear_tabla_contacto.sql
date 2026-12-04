@@ -1,0 +1,11 @@
+-- Consultas recibidas desde el formulario de contacto del sitio.
+
+CREATE TABLE contacto (
+    id              BIGINT       NOT NULL AUTO_INCREMENT,
+    nombre_completo VARCHAR(150) NOT NULL,
+    correo          VARCHAR(150) NOT NULL,
+    mensaje         TEXT         NOT NULL,
+    estado          VARCHAR(20)  NOT NULL,
+    fecha_creacion  DATETIME(6)  NOT NULL,
+    PRIMARY KEY (id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;

@@ -1,0 +1,19 @@
+# Compilados de Maven
+target/
+*.class
+*.jar
+*.war
+
+# Editores
+.vscode/
+.idea/
+*.iml
+*.swp
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Registros
+*.log
+logs/
