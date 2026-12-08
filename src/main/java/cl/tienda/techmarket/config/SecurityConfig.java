@@ -53,7 +53,16 @@ public class SecurityConfig {
                 .authorizeHttpRequests(rutas -> rutas
 
                         // --- Rutas públicas ---
-                        .requestMatchers("/api/auth/**").permitAll()
+                        // Solo registro e inicio de sesión son públicos. Se
+                        // nombran uno por uno y no con /api/auth/**, porque
+                        // con el comodín las rutas que comprueban la sesión
+                        // (perfil y renovar) quedarían abiertas y
+                        // responderían 200 incluso con el token vencido, en
+                        // vez del 401 que el frontend necesita para cerrar
+                        // la sesión.
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/auth/login",
+                                "/api/auth/registro").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/productos/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/contactos").permitAll()
 

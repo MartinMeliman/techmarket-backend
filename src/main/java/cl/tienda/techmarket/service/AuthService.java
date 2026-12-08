@@ -83,6 +83,25 @@ public class AuthService {
         return construirRespuesta(usuario);
     }
 
+    /**
+     * Emite un token nuevo para quien ya tiene una sesión válida.
+     *
+     * No vuelve a pedir la contraseña: la credencial es el token vigente,
+     * que el filtro de seguridad ya verificó antes de que la petición
+     * llegara hasta acá. Si ese token estuviera vencido o mal firmado, la
+     * petición nunca entra a este método y el servidor responde 401.
+     *
+     * Sirve para que una sesión en uso no se corte de golpe al cumplirse
+     * las ocho horas: el frontend pide un token nuevo y sigue trabajando.
+     */
+    @Transactional(readOnly = true)
+    public AuthResponse renovar(String correo) {
+        Usuario usuario = usuarioRepository.findByCorreo(correo)
+                .orElseThrow(() -> new IllegalArgumentException("La cuenta ya no existe"));
+
+        return construirRespuesta(usuario);
+    }
+
     // ---------------------------------------------------------------
 
     private AuthResponse construirRespuesta(Usuario usuario) {

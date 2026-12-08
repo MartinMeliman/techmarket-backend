@@ -60,6 +60,21 @@ public class AuthController {
         return servicio.iniciarSesion(peticion);
     }
 
+    @PostMapping("/renovar")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(
+            summary = "Renovar el token",
+            description = "Entrega un token nuevo a quien ya tiene una sesión válida, "
+                    + "sin volver a pedir la contraseña. Permite que una sesión en uso "
+                    + "no se corte al cumplirse las ocho horas de vigencia.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Token renovado"),
+            @ApiResponse(responseCode = "401", description = "Token ausente, vencido o inválido")
+    })
+    public AuthResponse renovar(Authentication autenticacion) {
+        return servicio.renovar(autenticacion.getName());
+    }
+
     @GetMapping("/perfil")
     @SecurityRequirement(name = "bearerAuth")
     @Operation(
