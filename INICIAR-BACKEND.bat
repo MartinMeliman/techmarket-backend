@@ -30,12 +30,15 @@ java -version 2>&1 | findstr /i "version"
 
 echo.
 echo  [2/3] Comprobando Maven...
-where mvn >nul 2>nul
-if errorlevel 1 (
+set "MVN="
+if exist "mvnw.cmd" set "MVN=mvnw.cmd"
+if not defined MVN where mvn >nul 2>nul && set "MVN=mvn"
+if not defined MVN (
     echo.
     echo  ^>^> NO se encontro Maven.
     echo.
-    echo     Opcion rapida, en una terminal como administrador:
+    echo     Este proyecto incluye mvnw.cmd, que descarga Maven solo.
+    echo     Si no esta en esta carpeta, instale Maven:
     echo         winget install Apache.Maven
     echo.
     echo     Luego CIERRE todas las terminales y vuelva a ejecutar
@@ -45,7 +48,11 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-echo       Maven encontrado.
+if "%MVN%"=="mvnw.cmd" (
+    echo       Usando el Maven incluido en el proyecto.
+) else (
+    echo       Maven encontrado en el sistema.
+)
 
 echo.
 echo  [3/3] Comprobando que MySQL responda en el puerto 3306...
@@ -76,7 +83,7 @@ echo       Swagger ...... http://localhost:8082/swagger-ui.html
 echo  -----------------------------------------------------------
 echo.
 
-call mvn spring-boot:run
+call %MVN% spring-boot:run
 
 echo.
 echo  El servidor se detuvo.
